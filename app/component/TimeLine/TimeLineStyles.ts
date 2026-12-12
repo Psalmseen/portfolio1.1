@@ -1,171 +1,80 @@
-import styled from 'styled-components';
-type CarouselContainerProps = {
-  ref?: any;
-};
-export const CarouselContainer = styled.ul<CarouselContainerProps>`
-  max-width: 1040px;
-  background: #0f1624;
-  padding: 0rem;
+import styled from "styled-components";
+
+export const Track = styled.ol`
+  position: relative;
   list-style: none;
-  display: flex;
-  justify-content: space-between;
-  /* overflow-x: hidden; */
-
-  margin-left: 32px;
-  &:first-of-type {
-    margin-left: 0px;
-  }
-
-  margin-bottom: 80px;
-
-  //remove scrollbar
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    overflow-x: scroll;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    touch-action: pan-x;
-    justify-content: initial;
-    margin-bottom: 8px;
-  }
-`;
-type CarouselMobileScrollNodeProps = {
-  final?: boolean;
-};
-export const CarouselMobileScrollNode = styled.div<CarouselMobileScrollNodeProps>`
-  @media ${(props) => props.theme.breakpoints.sm} {
-    display: flex;
-    min-width: ${({ final }) => (final ? `120%;` : `min-content`)};
-  }
-`;
-type CarouselItemProps = {
-  index?: number;
-  active?: number;
-};
-export const CarouselItem = styled.div<CarouselItemProps>`
-  background: #0f1624;
-  border-radius: 3px;
-  max-width: 196px;
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    max-width: 124px;
-  }
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    margin-left: 32px;
-    min-width: 120px;
-    background: #0e131f;
-    padding: 4px;
-    align-content: start;
-    scroll-snap-align: start;
-    border-radius: 3px;
-    overflow: visible;
-    position: relative;
-    height: fit-content;
-
-    ${(props) =>
-      props.active === props.index ? `opacity: 1` : `opacity: 0.5`};
-  }
-`;
-
-export const CarouselItemTitle = styled.h4`
-  font-weight: bold;
-  font-size: 24px;
-  line-height: 32px;
-  letter-spacing: 0.02em;
-  display: flex;
-  /* This gradient is different due to the size of the Title container, it must transition sooner to be visible on the text */
-  background: linear-gradient(
-    121.57deg,
-    #ffffff 10%,
-    rgba(255, 255, 255, 0.66) 30.15%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 8px;
-
-  @media ${(props) => props.theme.breakpoints.md} {
-    font-size: 20px;
-    line-height: 28px;
-    margin-bottom: 4px;
-  }
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 16px;
-    line-height: 24px;
-  }
-`;
-export const CarouselItemImg = styled.svg`
-  margin-left: 21px;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 1),
-    rgba(0, 0, 0, 0)
-  );
+  margin: 3rem auto 2rem;
+  padding: 0;
   width: 100%;
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    -webkit-mask-image: none;
-    margin-left: 16px;
-    overflow: visible;
+  max-width: 900px;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #2a3550;
+    transform: translateX(-1px);
   }
-`;
-
-export const CarouselItemText = styled.p`
-  font-size: 14px;
-  line-height: 22px;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.75);
-  padding-right: 16px;
-
   @media ${(props) => props.theme.breakpoints.md} {
-    font-size: 12px;
-    line-height: 18px;
-    padding-right: 32px;
-  }
-  @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: 10px;
-    line-height: 16px;
-    padding-right: 0;
-  }
-`;
-export const CarouselButtons = styled.div`
-  width: 288px;
-
-  display: none;
-  visibility: hidden;
-
-  @media ${(props) => props.theme.breakpoints.sm} {
-    display: flex;
-    visibility: visible;
-    margin-bottom: 48px;
+    padding-left: 3.2rem;
+    &::before {
+      left: 0.8rem;
+      transform: none;
+    }
   }
 `;
 
-export const CarouselButton = styled.button<CarouselItemProps>`
-  box-sizing: border-box;
-  background: none;
-  padding: 4px;
-  border: none;
-  cursor: pointer;
-  margin-right: 4px;
-  opacity: ${(props) => (props.active === props.index ? `1` : `.33`)};
-  transform: ${(props) =>
-    props.active === props.index ? `scale(1.6)` : `scale(1)`};
-
-  &:focus {
-    outline: none;
+export const Entry = styled.li<{ $right: boolean }>`
+  position: relative;
+  display: flex;
+  justify-content: ${(p) => (p.$right ? "flex-end" : "flex-start")};
+  margin-bottom: 2rem;
+  @media ${(props) => props.theme.breakpoints.md} {
+    justify-content: flex-start;
   }
 `;
 
-export const CarouselButtonDot = styled.div<CarouselItemProps>`
-  background-color: white;
-  border-radius: 10px;
-  margin: auto;
-  width: 3px;
-  height: 3px;
+export const Card = styled.div<{ $current: boolean }>`
+  width: calc(50% - 2.8rem);
+  background: #151d30;
+  border: ${(p) => (p.$current ? "1px solid hsl(205.1,100%,36.1%)" : "1px solid #2a3550")};
+  border-radius: 12px;
+  padding: 1.4rem 1.8rem;
+  text-align: left;
+  @media ${(props) => props.theme.breakpoints.md} {
+    width: 100%;
+  }
+`;
+
+export const Year = styled.h4<{ $current: boolean }>`
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: ${(p) => (p.$current ? "#9cc9e3" : "#d0bb57")};
+`;
+
+export const EntryText = styled.p`
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: #c6d2e0;
+`;
+
+export const Dot = styled.span<{ $current: boolean }>`
+  position: absolute;
+  top: 1.8rem;
+  left: 50%;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  box-sizing: content-box;
+  background: ${(p) => (p.$current ? "hsl(205.1,100%,36.1%)" : "#d0bb57")};
+  border: 3px solid ${(p) => (p.$current ? "#9cc9e3" : "#0F1624")};
+  transform: translateX(-50%);
+  @media ${(props) => props.theme.breakpoints.md} {
+    left: -2.4rem;
+  }
 `;
