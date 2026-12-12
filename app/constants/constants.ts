@@ -18,6 +18,7 @@ export const projects: Project[] = [
     image: "/images/cartopia.png",
     tags: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "PWA"],
     source: "https://github.com/Psalmseen/cartopia",
+    visit: "https://cartopia.com.ng",
     isNew: true,
     featured: true,
     id: 10,
