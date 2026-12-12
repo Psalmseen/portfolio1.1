@@ -1,4 +1,49 @@
-export const projects = [
+export type Project = {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  source: string;
+  visit?: string;
+  isNew?: boolean;
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    title: "Cartopia",
+    description:
+      "A multi-vendor marketplace PWA for the Nigerian market. Buyers chat with sellers, confirm availability on pre-order items, negotiate prices and pay in full or in two instalments. Sellers get their own storefront on a subdomain, push notifications and payouts.",
+    image: "/images/cartopia.png",
+    tags: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "PWA"],
+    source: "https://github.com/Psalmseen/cartopia",
+    isNew: true,
+    featured: true,
+    id: 10,
+  },
+  {
+    title: "Ledgerly",
+    description:
+      "A multi-tenant business dashboard for small trading businesses: invoices, purchase orders, inventory, profit and loss, staff roles and an audit trail. Every query is scoped per organization.",
+    image: "/images/ledgerly.png",
+    tags: ["Next.js", "Drizzle", "PostgreSQL", "Better Auth"],
+    source: "https://github.com/Psalmseen/ledgerly",
+    visit: "https://ledgerly-roan-omega.vercel.app",
+    isNew: true,
+    id: 11,
+  },
+  {
+    title: "Slotly",
+    description:
+      "Appointment booking for a small service business. Customers book a time, staff run their day and an admin manages services. Postgres guarantees two people never get the same slot.",
+    image: "/images/slotly.png",
+    tags: ["Next.js", "Drizzle", "PostgreSQL", "Playwright"],
+    source: "https://github.com/Psalmseen/slotly",
+    visit: "https://slotly-wheat-beta.vercel.app",
+    isNew: true,
+    id: 12,
+  },
   {
     title: "SKEF Schools",
     description:
@@ -63,7 +108,7 @@ export const TimeLineData = [
 ];
 
 export const AccomplishmentData = [
-  { number: 10, text: "Personal Projects" },
+  { number: 13, text: "Personal Projects" },
   { number: 5, text: "Courses completed" },
   { number: 5, text: "JavaScript/Typescript Libraries and Framework" },
   { number: 3, text: "Years of professional working experience" },

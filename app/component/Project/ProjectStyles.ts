@@ -4,16 +4,23 @@ export const Img = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
+  display: block;
+`;
+
+export const ImgWrap = styled.div`
   overflow: hidden;
+  height: 200px;
+  background: #232a4d;
 `;
 
 export const GridContainer = styled.section`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   padding: 3rem;
-  place-items: center;
   column-gap: 2rem;
-  row-gap: 5rem;
+  row-gap: 3rem;
+  align-items: stretch;
   @media ${(props) => props.theme.breakpoints.sm} {
     display: flex;
     flex-direction: column;
@@ -21,17 +28,45 @@ export const GridContainer = styled.section`
     padding-bottom: 0;
   }
 `;
-export const BlogCard = styled.div`
-  border-radius: 10px;
-  box-shadow: 3px 3px 20px rgba(80, 78, 78, 0.5);
+
+type CardProps = { $featured?: boolean };
+export const BlogCard = styled.div<CardProps>`
+  border-radius: 12px;
+  border: 1px solid #2a3550;
+  background: #151d30;
+  overflow: hidden;
   text-align: center;
-  width: 400px;
-  height: 100%;
-  display: grid;
-  grid-template-rows: 200px repeat(2, max-content) 1fr repeat(2, max-content);
-  @media ${(props) => props.theme.breakpoints.sm} {
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  grid-column: ${(p) => (p.$featured ? '1 / -1' : 'auto')};
+  ${(p) =>
+    p.$featured &&
+    `
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    & > div:first-child { height: 100%; min-height: 260px; }
+    & img { object-fit: contain; background: #1a1f33; }
+  `}
+  @media ${(props) => props.theme.breakpoints.md} {
+    display: flex;
+    flex-direction: column;
   }
+`;
+
+export const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem 0 0.5rem;
+`;
+
+export const Badge = styled.span`
+  align-self: center;
+  background: #d0bb57;
+  color: #2b2508;
+  font-size: 1.2rem;
+  padding: 2px 10px;
+  border-radius: 4px;
 `;
 export const TitleContent = styled.div`
   text-align: center;
@@ -46,7 +81,7 @@ export const HeaderThree = styled.h3<HeaderThreeProps>`
   letter-spacing: 2px;
   color: #9cc9e3;
   padding: 0.5rem 0;
-  font-size: ${(props) => (props.title ? "3rem" : "2rem")};
+  font-size: ${(props) => (props.title ? "2.6rem" : "2rem")};
 `;
 
 export const Hr = styled.hr`
@@ -69,11 +104,12 @@ export const Intro = styled.div`
 
 export const CardInfo = styled.p`
   width: 100%;
-  padding: 0 50px;
+  padding: 0 2rem;
+  flex: 1;
   color: #e4e6e7;
   font-style: 2rem;
   line-height: 24px;
-  text-align: justify;
+  text-align: center;
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 0.3rem;
   }
@@ -83,30 +119,36 @@ export const UtilityList = styled.ul`
   list-style-type: none;
   padding: 0;
   display: flex;
-  justify-content: space-around;
-  margin: 2.5rem 0;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
 `;
 
-export const ExternalLinks = styled.a`
-  color: #d4c0c0;
-  font-size: 1.6rem;
-  padding: 1rem 1.5rem;
-  background: #6b3030;
-  border-radius: 15px;
-  transition: 0.5s;
+export const ExternalLinks = styled.a<{ $secondary?: boolean }>`
+  color: #e8eef5;
+  font-size: 1.5rem;
+  padding: 0.8rem 1.6rem;
+  background: ${(p) => (p.$secondary ? 'transparent' : 'hsl(205.1,100%,36.1%)')};
+  border: 1px solid ${(p) => (p.$secondary ? '#3a4770' : 'hsl(205.1,100%,36.1%)')};
+  border-radius: 8px;
+  transition: 0.3s;
   &:hover {
-    background: #801414;
+    background: ${(p) => (p.$secondary ? '#232a4d' : 'hsl(205.1,100%,30%)')};
   }
 `;
 
 export const TagList = styled.ul`
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 2rem;
-  gap: 1rem;
+  justify-content: center;
+  padding: 1.5rem 2rem 0;
+  gap: 0.8rem;
+  list-style: none;
 `;
 export const Tag = styled.li`
-  color: #d8bfbf;
-  font-size: 1.5rem;
+  color: #c6d2e0;
+  font-size: 1.2rem;
+  border: 1px solid #3a4770;
+  border-radius: 999px;
+  padding: 2px 10px;
 `;

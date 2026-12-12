@@ -12,6 +12,9 @@ import {
   TitleContent,
   UtilityList,
   Img,
+  Badge,
+  ImgWrap,
+  CardBody,
 } from './ProjectStyles';
 import {
   Section,
@@ -26,31 +29,39 @@ const Projects = () => (
     <SectionTitle main>Projects</SectionTitle>
     <GridContainer>
       {projects.map(
-        ({ id, image, title, description, tags, source, visit }) => (
-          <BlogCard key={id}>
-            <Img src={image} />
-            <TitleContent>
-              <HeaderThree title>{title}</HeaderThree>
-              <Hr></Hr>
-            </TitleContent>
-            <CardInfo>{description}</CardInfo>
-            <br />
-            <div>
-              <TitleContent> Stack </TitleContent>
+        ({ id, image, title, description, tags, source, visit, isNew, featured }) => (
+          <BlogCard key={id} $featured={featured}>
+            <ImgWrap>
+              <Img src={image} alt={`${title} screenshot`} />
+            </ImgWrap>
+            <CardBody>
+              {isNew && <Badge>New</Badge>}
+              <TitleContent>
+                <HeaderThree title>{title}</HeaderThree>
+                <Hr></Hr>
+              </TitleContent>
+              <CardInfo>{description}</CardInfo>
               <TagList>
                 {tags.map((tag, i) => (
-                  <Tag key={i}> {tag}</Tag>
+                  <Tag key={i}>{tag}</Tag>
                 ))}
               </TagList>
-            </div>
-            <UtilityList>
-              <ExternalLinks href={visit} target="_blank">
-                View
-              </ExternalLinks>
-              <ExternalLinks href={source} target="_blank">
-                Source
-              </ExternalLinks>
-            </UtilityList>
+              <UtilityList>
+                {visit && (
+                  <ExternalLinks href={visit} target="_blank" rel="noreferrer">
+                    View live
+                  </ExternalLinks>
+                )}
+                <ExternalLinks
+                  href={source}
+                  target="_blank"
+                  rel="noreferrer"
+                  $secondary
+                >
+                  Source
+                </ExternalLinks>
+              </UtilityList>
+            </CardBody>
           </BlogCard>
         )
       )}
