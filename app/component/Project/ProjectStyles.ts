@@ -152,3 +152,24 @@ export const Tag = styled.li`
   border-radius: 999px;
   padding: 2px 10px;
 `;
+
+export const ToggleWrap = styled.div`
+  display: flex;
+  justify-content: center;
+  padding: 0 2rem 3rem;
+`;
+
+export const ToggleButton = styled.button`
+  color: #e8eef5;
+  font-size: 1.5rem;
+  font-family: inherit;
+  padding: 0.8rem 2rem;
+  background: transparent;
+  border: 1px solid #3a4770;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  &:hover {
+    background: #232a4d;
+  }
+`;
