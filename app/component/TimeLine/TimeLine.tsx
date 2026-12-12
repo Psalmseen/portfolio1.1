@@ -6,10 +6,13 @@ import {
   SectionText,
   SectionTitle,
 } from "@/app/styles/GlobalComponents";
+import Accomplishments from "../Accomplishment/Accomplishment";
 import { TimeLineData } from "../../constants/constants";
 import {
   Pin,
   Sticky,
+  Spacer,
+  Below,
   Head,
   Viewport,
   Track,
@@ -26,6 +29,7 @@ const clamp = (n: number, min: number, max: number) =>
 
 const TimeLine = () => {
   const pinRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
@@ -55,7 +59,9 @@ const TimeLine = () => {
       const fill = fillRef.current;
       if (!pin || !viewport || !track || !fill) return;
 
-      const scrollable = pin.offsetHeight - window.innerHeight;
+      const sticky = stickyRef.current;
+      if (!sticky) return;
+      const scrollable = pin.offsetHeight - sticky.offsetHeight;
       const progress = clamp(
         -pin.getBoundingClientRect().top / scrollable,
         0,
@@ -90,8 +96,8 @@ const TimeLine = () => {
 
   return (
     <>
-      <Pin id="about" ref={pinRef} $steps={reduced ? 0 : TimeLineData.length}>
-        <Sticky $pinned={!reduced}>
+      <Pin id="about" ref={pinRef}>
+        <Sticky ref={stickyRef} $pinned={!reduced}>
           <Head>
             <SectionTitle>About Me</SectionTitle>
             <SectionText>
@@ -128,9 +134,13 @@ const TimeLine = () => {
               })}
             </Track>
           </Viewport>
+          <SectionDivider />
+          <Below>
+            <Accomplishments />
+          </Below>
         </Sticky>
+        {!reduced && <Spacer $steps={TimeLineData.length} />}
       </Pin>
-      <SectionDivider />
     </>
   );
 };

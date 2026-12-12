@@ -1,13 +1,12 @@
 import styled from "styled-components";
 
 /* Tall wrapper: the extra height is the scroll distance the timeline plays over. */
-export const Pin = styled.section<{ $steps: number }>`
+export const Pin = styled.section`
   position: relative;
   margin: 0 auto;
   max-width: 1040px;
   box-sizing: content-box;
   padding: 0 48px;
-  height: ${(p) => (p.$steps ? `calc(100vh + ${p.$steps * 30}vh)` : "auto")};
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 0 16px;
     width: calc(100vw - 32px);
@@ -17,13 +16,23 @@ export const Pin = styled.section<{ $steps: number }>`
 export const Sticky = styled.div<{ $pinned: boolean }>`
   position: ${(p) => (p.$pinned ? "sticky" : "static")};
   top: 0;
-  height: ${(p) => (p.$pinned ? "100vh" : "auto")};
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding-top: clamp(24px, 7vh, 72px);
-  padding-bottom: clamp(16px, 4vh, 40px);
+  padding-top: clamp(24px, 6vh, 56px);
   box-sizing: border-box;
+`;
+
+/* Scroll distance the timeline plays over while the block stays pinned. */
+export const Spacer = styled.div<{ $steps: number }>`
+  height: ${(p) => p.$steps * 30}vh;
+`;
+
+/* Sits under the timeline and peeks into view while it plays. */
+export const Below = styled.div`
+  margin: 0 -48px;
+  @media ${(props) => props.theme.breakpoints.sm} {
+    margin: 0 -16px;
+  }
 `;
 
 export const Head = styled.div`
@@ -36,8 +45,9 @@ export const Viewport = styled.div<{ $pinned: boolean }>`
   max-width: 900px;
   margin: 1.5rem auto 0;
   overflow: hidden;
-  height: ${(p) => (p.$pinned ? "min(540px, calc(100vh - 280px))" : "auto")};
-  min-height: ${(p) => (p.$pinned ? "320px" : "0")};
+  flex: none;
+  height: ${(p) =>
+    p.$pinned ? "clamp(300px, calc(100vh - 480px), 520px)" : "auto"};
   ${(p) =>
     p.$pinned &&
     `

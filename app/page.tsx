@@ -9,7 +9,6 @@ import BackgroundAnimation from './component/BgAnimation/BgAnimation';
 import Projects from './component/Project/Projects';
 import Technologies from './component/Technologies/Technologies';
 import TimeLine from './component/TimeLine/TimeLine';
-import Accomplishments from './component/Accomplishment/Accomplishment';
 export default function Home() {
   return (
     <Theme>
@@ -21,7 +20,6 @@ export default function Home() {
         <Projects />
         <Technologies />
         <TimeLine />
-        <Accomplishments />
       </Layout>
     </Theme>
   );
