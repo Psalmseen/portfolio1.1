@@ -7,7 +7,7 @@ export const Pin = styled.section<{ $steps: number }>`
   max-width: 1040px;
   box-sizing: content-box;
   padding: 0 48px;
-  height: ${(p) => (p.$steps ? `calc(100vh + ${p.$steps * 40}vh)` : "auto")};
+  height: ${(p) => (p.$steps ? `calc(100vh + ${p.$steps * 30}vh)` : "auto")};
   @media ${(props) => props.theme.breakpoints.sm} {
     padding: 0 16px;
     width: calc(100vw - 32px);
@@ -20,9 +20,9 @@ export const Sticky = styled.div<{ $pinned: boolean }>`
   height: ${(p) => (p.$pinned ? "100vh" : "auto")};
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  justify-content: flex-start;
+  padding-top: clamp(24px, 7vh, 72px);
+  padding-bottom: clamp(16px, 4vh, 40px);
   box-sizing: border-box;
 `;
 
