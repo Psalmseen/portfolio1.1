@@ -45,7 +45,6 @@ export const BlogCard = styled.div<CardProps>`
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     & > div:first-child { height: 100%; min-height: 260px; }
-    & img { object-fit: contain; background: #1a1f33; }
   `}
   @media ${(props) => props.theme.breakpoints.md} {
     display: flex;
