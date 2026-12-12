@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Oyebamiji A. Samson',
-  description: 'This is a portfolio',
+  description: 'Portfolio of Oyebamiji A. Samson, a full-stack developer building responsive, accessible web apps with React, Next.js, Node.js, Python and PostgreSQL.',
 };
 
 export default function RootLayout({

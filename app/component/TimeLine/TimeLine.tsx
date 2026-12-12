@@ -65,9 +65,9 @@ const TimeLine = () => {
     <Section id='about'>
       <SectionTitle>About Me</SectionTitle>
       <SectionText>
-        I am a highly motivated mid-level frontend developer with over three
-        years of professional experience, proficient in a variety of Frontend
-        and Backend Frameworks.
+        I am a full-stack developer with over five years of professional
+        experience, building web applications with React, Next.js, Node.js,
+        Python and PostgreSQL.
       </SectionText>
       <CarouselContainer ref={carouselRef} onScroll={handleScroll}>
         <>

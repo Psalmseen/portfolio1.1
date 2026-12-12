@@ -16,9 +16,10 @@ const Hero = () => (
         My personal Portfolio
       </SectionTitle>
       <SectionText>
-        I'm a hard working and self motivated frontend developer, with an eye
-        for elegant application, and experience in building and maintaining
-        responsive and progressive websites and application.
+        I'm a full-stack developer with an eye for elegant, accessible
+        applications. I build and ship responsive, progressive web apps end to
+        end, from React and Next.js interfaces to the APIs and databases
+        behind them.
       </SectionText>
       <Button
         onClick={() => {

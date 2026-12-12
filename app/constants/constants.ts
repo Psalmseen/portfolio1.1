@@ -88,23 +88,24 @@ export const projects: Project[] = [
 ];
 
 export const TimeLineData = [
-  { year: 2019, text: "Started my journey" },
-  {
-    year: 2020,
-    text: "Took some courses on Javascript & react  and got my first internship.",
-  },
-  { year: 2021, text: "Got my first job as a react developer intern." },
+  { year: 2019, text: "Started my journey as a frontend developer intern at Bookurtreat." },
+  { year: 2020, text: "Took courses on JavaScript and React, and kept building real projects." },
+  { year: 2021, text: "Joined The FutureGen as a junior frontend developer working with React." },
   {
     year: 2022,
-    text: "Delved into Backend and explored tools like Nodejs and mongoDB, and became a react junior developer",
+    text: "Joined Medtrakk as a frontend developer (Next, React and Lit), and delved into backend with Node.js and MongoDB.",
   },
   {
     year: 2023,
-    text: "Improved on my skills, witing better quality and clean code with proper documentation and testing.",
+    text: "Improved on my skills, writing better quality and clean code with proper documentation and testing.",
   },
   {
     year: 2024,
-    text: "Explore Infrasture setup and automation, using tools github action, Terraform, Ansible, Docker, Kubernetes etc.",
+    text: "Explored infrastructure setup and automation, using tools github action, Terraform, Ansible, Docker, Kubernetes etc.",
+  },
+  {
+    year: 2026,
+    text: "Built and shipped three full-stack products end to end: Cartopia, Ledgerly and Slotly.",
   },
 ];
 
@@ -112,5 +113,5 @@ export const AccomplishmentData = [
   { number: 13, text: "Personal Projects" },
   { number: 5, text: "Courses completed" },
   { number: 5, text: "JavaScript/Typescript Libraries and Framework" },
-  { number: 3, text: "Years of professional working experience" },
+  { number: 5, text: "Years of professional working experience" },
 ];

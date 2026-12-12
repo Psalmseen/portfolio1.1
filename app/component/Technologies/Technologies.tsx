@@ -20,8 +20,8 @@ const Technologies = () => (
     <SectionDivider />
     <SectionTitle main>Technologies</SectionTitle>
     <SectionText>
-      I've worked with a range of technologies in the web development world.
-      from Back-end to design
+      I build full-stack products, from the interface and the API to the
+      database and the deployment pipeline.
     </SectionText>
     <List>
       <ListItem>
@@ -29,8 +29,8 @@ const Technologies = () => (
         <ListContainer>
           <ListTitle>Front-End</ListTitle>
           <ListParagraph>
-            Experience with <br /> Typescript, React.js, Redux, Mobx,LitElement,
-            Next.js
+            Experience with <br /> TypeScript, React, Next.js, Redux, MobX,
+            LitElement, Tailwind CSS
           </ListParagraph>
         </ListContainer>
       </ListItem>
@@ -39,7 +39,8 @@ const Technologies = () => (
         <ListContainer>
           <ListTitle>Back-End</ListTitle>
           <ListParagraph>
-            Experience with <br /> Node.js and Databases(Mongodb, Postgres)
+            Experience with <br /> Node.js, Python (FastAPI), REST APIs, PostgreSQL,
+            MongoDB, Redis, Drizzle and SQLAlchemy
           </ListParagraph>
         </ListContainer>
       </ListItem>
@@ -48,17 +49,17 @@ const Technologies = () => (
         <ListContainer>
           <ListTitle>UI/UX</ListTitle>
           <ListParagraph>
-            Experieence with <br /> tools like figma and Zeplin
+            Experience with <br /> tools like Figma and Zeplin
           </ListParagraph>
         </ListContainer>
       </ListItem>
       <ListItem>
         <DiGit size={"3rem"} />
         <ListContainer>
-          <ListTitle>Version control / Automation</ListTitle>
+          <ListTitle>Testing / DevOps</ListTitle>
           <ListParagraph>
-            Experieence with <br /> tools like Github action, Ansible,
-            Terraform, Docker.
+            Experience with <br /> Vitest, Jest, Playwright, SonarQube, GitHub
+            Actions, Docker, Terraform, Ansible.
           </ListParagraph>
         </ListContainer>
       </ListItem>
