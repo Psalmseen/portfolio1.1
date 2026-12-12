@@ -88,29 +88,14 @@ export const projects: Project[] = [
 ];
 
 export const TimeLineData = [
-  { year: 2019, text: "Started my journey as a frontend developer intern at Bookurtreat." },
-  { year: 2020, text: "Took courses on JavaScript and React, and kept building real projects." },
-  { year: 2021, text: "Joined The FutureGen as a junior frontend developer working with React." },
-  {
-    year: 2022,
-    text: "Joined Medtrakk as a full-stack developer, building with Next, React and Lit on the frontend and delving into backend with Node.js and MongoDB.",
-  },
-  {
-    year: 2023,
-    text: "Improved on my skills, writing better quality and clean code with proper documentation and testing.",
-  },
-  {
-    year: 2024,
-    text: "Explored infrastructure setup and automation, using tools github action, Terraform, Ansible, Docker, Kubernetes etc.",
-  },
-  {
-    year: 2025,
-    text: "Went deeper into backend engineering, building APIs with Node.js and Python (FastAPI) on PostgreSQL, alongside frontend work with Next.js and TypeScript.",
-  },
-  {
-    year: 2026,
-    text: "Designed, built and shipped three full-stack products end to end: Cartopia, a multi-vendor marketplace, Ledgerly, a multi-tenant business dashboard, and Slotly, an appointment booking app.",
-  },
+  { year: 2019, text: "Started as a frontend intern at Bookurtreat." },
+  { year: 2020, text: "Learned JavaScript and React, and built real projects." },
+  { year: 2021, text: "Junior frontend developer at The FutureGen." },
+  { year: 2022, text: "Joined Medtrakk as a full-stack developer." },
+  { year: 2023, text: "Focused on clean, tested and documented code." },
+  { year: 2024, text: "Explored CI/CD and infrastructure automation." },
+  { year: 2025, text: "Went deeper into backend with Node.js and FastAPI." },
+  { year: 2026, text: "Shipped Cartopia, Ledgerly and Slotly end to end." },
 ];
 
 export const AccomplishmentData = [
