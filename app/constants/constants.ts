@@ -93,7 +93,7 @@ export const TimeLineData = [
   { year: 2021, text: "Joined The FutureGen as a junior frontend developer working with React." },
   {
     year: 2022,
-    text: "Joined Medtrakk as a frontend developer (Next, React and Lit), and delved into backend with Node.js and MongoDB.",
+    text: "Joined Medtrakk as a full-stack developer, building with Next, React and Lit on the frontend and delving into backend with Node.js and MongoDB.",
   },
   {
     year: 2023,
@@ -104,8 +104,12 @@ export const TimeLineData = [
     text: "Explored infrastructure setup and automation, using tools github action, Terraform, Ansible, Docker, Kubernetes etc.",
   },
   {
+    year: 2025,
+    text: "Went deeper into backend engineering, building APIs with Node.js and Python (FastAPI) on PostgreSQL, alongside frontend work with Next.js and TypeScript.",
+  },
+  {
     year: 2026,
-    text: "Built and shipped three full-stack products end to end: Cartopia, Ledgerly and Slotly.",
+    text: "Designed, built and shipped three full-stack products end to end: Cartopia, a multi-vendor marketplace, Ledgerly, a multi-tenant business dashboard, and Slotly, an appointment booking app.",
   },
 ];
 
